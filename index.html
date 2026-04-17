@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduOS — Unified Academic Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">E</div>
+        <div class="logo-text">
+          <span class="logo-name">EduOS</span>
+          <span class="logo-tagline">Academic OS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="analytics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+          Analytics
+        </a>
+
+        <div class="nav-section-label">Modules</div>
+        <a href="#" class="nav-item" data-page="communication">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Communication
+          <span class="nav-badge">12</span>
+        </a>
+        <a href="#" class="nav-item" data-page="lms">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          LMS
+        </a>
+        <a href="#" class="nav-item" data-page="classroom">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Live Classroom
+          <span class="nav-badge live">LIVE</span>
+        </a>
+        <a href="#" class="nav-item" data-page="coding">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Coding Engine
+        </a>
+        <a href="#" class="nav-item" data-page="assessments">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Assessments
+        </a>
+        <a href="#" class="nav-item" data-page="certifications">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Certifications
+        </a>
+        <a href="#" class="nav-item" data-page="intelligence">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><circle cx="18" cy="6" r="3"/></svg>
+          AI Intelligence
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-institution">
+          <div class="institution-avatar">IIT</div>
+          <div class="institution-info">
+            <span class="institution-name">IIT Hyderabad</span>
+            <span class="institution-role">Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title" id="pageTitle">Overview</div>
+          <div class="breadcrumb" id="breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search students, courses...">
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot"></span>
+            </button>
+            <div class="user-avatar">AR</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <div class="page-container">
+        <!-- DASHBOARD PAGE -->
+        <div class="page active" id="page-dashboard">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#E8F4FD;color:#1A6FAB">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value counter" data-target="8420">0</div>
+                <div class="stat-label">Total Students</div>
+                <div class="stat-delta positive">+342 this month</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#EAF7F0;color:#1A8A4A">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value counter" data-target="214">0</div>
+                <div class="stat-label">Active Courses</div>
+                <div class="stat-delta positive">+18 this semester</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEF3E8;color:#C26A10">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value"><span class="counter" data-target="87">0</span>%</div>
+                <div class="stat-label">Avg. Completion</div>
+                <div class="stat-delta positive">+4% vs last sem</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#F3EEFF;color:#6B35C8">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value counter" data-target="1840">0</div>
+                <div class="stat-label">Certificates Issued</div>
+                <div class="stat-delta positive">+230 this month</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Enrollment chart -->
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Student Enrollment</div>
+                <div class="card-meta">Last 12 months</div>
+              </div>
+              <div class="chart-area">
+                <canvas id="enrollmentChart" height="200"></canvas>
+              </div>
+            </div>
+
+            <!-- Module status -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Module Status</div>
+                <div class="card-meta">Phase rollout</div>
+              </div>
+              <div class="module-status-list">
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#22C55E"></div>
+                  <div class="ms-name">Communication Hub</div>
+                  <div class="ms-phase">Phase 1</div>
+                  <div class="ms-status live-badge">Live</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#22C55E"></div>
+                  <div class="ms-name">LMS</div>
+                  <div class="ms-phase">Phase 1</div>
+                  <div class="ms-status live-badge">Live</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#3B82F6"></div>
+                  <div class="ms-name">Live Classroom</div>
+                  <div class="ms-phase">Phase 2</div>
+                  <div class="ms-status beta-badge">Beta</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#3B82F6"></div>
+                  <div class="ms-name">Coding Engine</div>
+                  <div class="ms-phase">Phase 2</div>
+                  <div class="ms-status beta-badge">Beta</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#F59E0B"></div>
+                  <div class="ms-name">AI Intelligence</div>
+                  <div class="ms-phase">Phase 3</div>
+                  <div class="ms-status upcoming-badge">Upcoming</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#F59E0B"></div>
+                  <div class="ms-name">Certifications</div>
+                  <div class="ms-phase">Phase 3</div>
+                  <div class="ms-status upcoming-badge">Upcoming</div>
+                </div>
+                <div class="module-status-item">
+                  <div class="ms-dot" style="background:#94A3B8"></div>
+                  <div class="ms-name">Inst. Intelligence</div>
+                  <div class="ms-phase">Phase 3</div>
+                  <div class="ms-status planned-badge">Planned</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity feed -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Recent Activity</div>
+                <button class="card-action">View all</button>
+              </div>
+              <div class="activity-feed">
+                <div class="activity-item">
+                  <div class="activity-avatar" style="background:#EAF7F0;color:#1A8A4A">RK</div>
+                  <div class="activity-body">
+                    <div class="activity-text"><strong>Riya Kapoor</strong> submitted Assignment 3 — Data Structures</div>
+                    <div class="activity-time">2 min ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar" style="background:#F3EEFF;color:#6B35C8">AS</div>
+                  <div class="activity-body">
+                    <div class="activity-text"><strong>Arjun Singh</strong> passed the Python Fundamentals assessment</div>
+                    <div class="activity-time">14 min ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar" style="background:#FEF3E8;color:#C26A10">MP</div>
+                  <div class="activity-body">
+                    <div class="activity-text"><strong>Dr. Meena Pillai</strong> posted lecture notes — ML Week 6</div>
+                    <div class="activity-time">1 hr ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar" style="background:#E8F4FD;color:#1A6FAB">SV</div>
+                  <div class="activity-body">
+                    <div class="activity-text"><strong>Sai Venkat</strong> earned Certificate — Advanced Algorithms</div>
+                    <div class="activity-time">2 hr ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-avatar" style="background:#FFF0F0;color:#C0392B">NK</div>
+                  <div class="activity-body">
+                    <div class="activity-text"><strong>Neha Kumar</strong> joined Live Classroom — OS Internals</div>
+                    <div class="activity-time">3 hr ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Performance chart -->
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Assessment Performance</div>
+                <div class="card-meta">By department</div>
+              </div>
+              <div class="chart-area">
+                <canvas id="performanceChart" height="200"></canvas>
+              </div>
+            </div>
+
+            <!-- At-risk students -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">At-Risk Students</div>
+                <span class="card-badge danger">8 flagged</span>
+              </div>
+              <div class="risk-list">
+                <div class="risk-item">
+                  <div class="risk-avatar">PK</div>
+                  <div class="risk-info">
+                    <div class="risk-name">Priya Krishnan</div>
+                    <div class="risk-course">CS301 — Missed 4 sessions</div>
+                  </div>
+                  <div class="risk-score high">High</div>
+                </div>
+                <div class="risk-item">
+                  <div class="risk-avatar">AM</div>
+                  <div class="risk-info">
+                    <div class="risk-name">Amit Mehta</div>
+                    <div class="risk-course">MA201 — Grade: 38%</div>
+                  </div>
+                  <div class="risk-score high">High</div>
+                </div>
+                <div class="risk-item">
+                  <div class="risk-avatar">DG</div>
+                  <div class="risk-info">
+                    <div class="risk-name">Deepa Gupta</div>
+                    <div class="risk-course">PH101 — No submissions</div>
+                  </div>
+                  <div class="risk-score med">Med</div>
+                </div>
+                <div class="risk-item">
+                  <div class="risk-avatar">VR</div>
+                  <div class="risk-info">
+                    <div class="risk-name">Vikram Rao</div>
+                    <div class="risk-course">CS401 — Inactive 7 days</div>
+                  </div>
+                  <div class="risk-score med">Med</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS PAGE -->
+        <div class="page" id="page-analytics">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#E8F4FD;color:#1A6FAB">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value">94.2%</div>
+                <div class="stat-label">Platform Uptime</div>
+                <div class="stat-delta positive">SLA met</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#EAF7F0;color:#1A8A4A">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value">142ms</div>
+                <div class="stat-label">Avg API Response</div>
+                <div class="stat-delta positive">p99 &lt; 200ms</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEF3E8;color:#C26A10">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value">3.8M</div>
+                <div class="stat-label">API Calls / day</div>
+                <div class="stat-delta positive">+12% WoW</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#F3EEFF;color:#6B35C8">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="stat-body">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Institutions</div>
+                <div class="stat-delta positive">3 onboarding</div>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Daily Active Users</div>
+                <div class="card-meta">Last 30 days</div>
+              </div>
+              <div class="chart-area">
+                <canvas id="dauChart" height="200"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Revenue Forecast</div>
+                <div class="card-meta">$8/student/year</div>
+              </div>
+              <div class="chart-area" style="height:180px">
+                <canvas id="revenueChart" height="180"></canvas>
+              </div>
+              <div class="revenue-breakdown">
+                <div class="rev-row"><span>Phase 1 (current)</span><span class="rev-amount">$67,360</span></div>
+                <div class="rev-row"><span>Phase 2 target</span><span class="rev-amount">$240,000</span></div>
+                <div class="rev-row"><span>Phase 3 target</span><span class="rev-amount">$800,000</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Infrastructure Costs</div>
+                <div class="card-meta">Monthly</div>
+              </div>
+              <div class="chart-area" style="height:180px">
+                <canvas id="costChart" height="180"></canvas>
+              </div>
+            </div>
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Skill Gap Heatmap</div>
+                <div class="card-meta">By department × subject</div>
+              </div>
+              <div class="heatmap-grid" id="heatmapGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMMUNICATION PAGE -->
+        <div class="page" id="page-communication">
+          <div class="comm-layout">
+            <div class="channel-list">
+              <div class="channel-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" placeholder="Search channels...">
+              </div>
+              <div class="channel-section-label">Announcements</div>
+              <div class="channel-item active">
+                <span class="ch-hash">#</span> general
+                <span class="ch-unread">3</span>
+              </div>
+              <div class="channel-item">
+                <span class="ch-hash">#</span> announcements
+              </div>
+              <div class="channel-section-label">Courses</div>
+              <div class="channel-item">
+                <span class="ch-hash">#</span> cs301-data-structures
+                <span class="ch-unread">7</span>
+              </div>
+              <div class="channel-item">
+                <span class="ch-hash">#</span> ml-401-advanced
+              </div>
+              <div class="channel-item">
+                <span class="ch-hash">#</span> ma201-calculus
+                <span class="ch-unread">2</span>
+              </div>
+              <div class="channel-section-label">Direct Messages</div>
+              <div class="channel-item">
+                <div class="dm-avatar">MP</div> Dr. Meena Pillai
+                <span class="online-dot"></span>
+              </div>
+              <div class="channel-item">
+                <div class="dm-avatar">RK</div> Riya Kapoor
+              </div>
+            </div>
+            <div class="chat-area">
+              <div class="chat-header">
+                <div class="chat-channel-name"># general</div>
+                <div class="chat-meta">234 members</div>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg">
+                  <div class="msg-avatar" style="background:#EAF7F0;color:#1A8A4A">MP</div>
+                  <div class="msg-body">
+                    <div class="msg-header"><span class="msg-name">Dr. Meena Pillai</span><span class="msg-time">Today 9:14 AM</span></div>
+                    <div class="msg-text">Good morning everyone! The ML Week 6 lecture notes have been uploaded to the LMS. Please review before Thursday's session.</div>
+                  </div>
+                </div>
+                <div class="chat-msg">
+                  <div class="msg-avatar" style="background:#E8F4FD;color:#1A6FAB">AS</div>
+                  <div class="msg-body">
+                    <div class="msg-header"><span class="msg-name">Arjun Singh</span><span class="msg-time">Today 9:22 AM</span></div>
+                    <div class="msg-text">Thanks Dr. Pillai! Quick question — will the assignment deadline be extended given the upcoming lab exam?</div>
+                  </div>
+                </div>
+                <div class="chat-msg">
+                  <div class="msg-avatar" style="background:#EAF7F0;color:#1A8A4A">MP</div>
+                  <div class="msg-body">
+                    <div class="msg-header"><span class="msg-name">Dr. Meena Pillai</span><span class="msg-time">Today 9:30 AM</span></div>
+                    <div class="msg-text">Yes, I'll extend the deadline by 48 hours. Updated on the LMS now.</div>
+                  </div>
+                </div>
+                <div class="chat-msg">
+                  <div class="msg-avatar" style="background:#F3EEFF;color:#6B35C8">RK</div>
+                  <div class="msg-body">
+                    <div class="msg-header"><span class="msg-name">Riya Kapoor</span><span class="msg-time">Today 10:05 AM</span></div>
+                    <div class="msg-text">Has anyone started on the neural network implementation? Happy to form a study group 🙋</div>
+                  </div>
+                </div>
+                <div class="chat-date-divider">Now</div>
+              </div>
+              <div class="chat-input-area">
+                <input type="text" class="chat-input" placeholder="Message #general..." id="chatInput">
+                <button class="send-btn" onclick="sendMessage()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LMS PAGE -->
+        <div class="page" id="page-lms">
+          <div class="lms-header-row">
+            <div class="lms-filter-tabs">
+              <button class="filter-tab active">All Courses</button>
+              <button class="filter-tab">My Courses</button>
+              <button class="filter-tab">Archived</button>
+            </div>
+            <button class="primary-btn">+ New Course</button>
+          </div>
+          <div class="courses-grid">
+            <div class="course-card">
+              <div class="course-banner" style="background:linear-gradient(135deg,#1A6FAB,#5BB8F5)">
+                <div class="course-code">CS301</div>
+              </div>
+              <div class="course-body">
+                <div class="course-name">Data Structures & Algorithms</div>
+                <div class="course-instructor">Dr. Rajesh Verma</div>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar" style="width:72%"></div>
+                </div>
+                <div class="course-meta-row">
+                  <span>72% complete</span>
+                  <span>148 students</span>
+                </div>
+                <div class="course-tags">
+                  <span class="tag">CSE</span>
+                  <span class="tag">Semester 3</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-banner" style="background:linear-gradient(135deg,#1A8A4A,#4ECDA4)">
+                <div class="course-code">ML401</div>
+              </div>
+              <div class="course-body">
+                <div class="course-name">Machine Learning — Advanced</div>
+                <div class="course-instructor">Dr. Meena Pillai</div>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar" style="width:58%;background:#1A8A4A"></div>
+                </div>
+                <div class="course-meta-row">
+                  <span>58% complete</span>
+                  <span>94 students</span>
+                </div>
+                <div class="course-tags">
+                  <span class="tag">CSE</span>
+                  <span class="tag">Elective</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-banner" style="background:linear-gradient(135deg,#6B35C8,#B07FE8)">
+                <div class="course-code">MA201</div>
+              </div>
+              <div class="course-body">
+                <div class="course-name">Engineering Mathematics II</div>
+                <div class="course-instructor">Prof. Anand Krishnan</div>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar" style="width:85%;background:#6B35C8"></div>
+                </div>
+                <div class="course-meta-row">
+                  <span>85% complete</span>
+                  <span>312 students</span>
+                </div>
+                <div class="course-tags">
+                  <span class="tag">MATH</span>
+                  <span class="tag">Core</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-banner" style="background:linear-gradient(135deg,#C26A10,#F0A855)">
+                <div class="course-code">PH101</div>
+              </div>
+              <div class="course-body">
+                <div class="course-name">Engineering Physics</div>
+                <div class="course-instructor">Dr. Sunita Rao</div>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar" style="width:44%;background:#C26A10"></div>
+                </div>
+                <div class="course-meta-row">
+                  <span>44% complete</span>
+                  <span>410 students</span>
+                </div>
+                <div class="course-tags">
+                  <span class="tag">PHY</span>
+                  <span class="tag">Semester 1</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-banner" style="background:linear-gradient(135deg,#C0392B,#E8756A)">
+                <div class="course-code">CS401</div>
+              </div>
+              <div class="course-body">
+                <div class="course-name">Operating Systems</div>
+                <div class="course-instructor">Prof. Kiran Bhat</div>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar" style="width:61%;background:#C0392B"></div>
+                </div>
+                <div class="course-meta-row">
+                  <span>61% complete</span>
+                  <span>178 students</span>
+                </div>
+                <div class="course-tags">
+                  <span class="tag">CSE</span>
+                  <span class="tag">Semester 5</span>
+                </div>
+              </div>
+            </div>
+            <div class="course-card add-course-card">
+              <div class="add-course-inner">
+                <div class="add-icon">+</div>
+                <div class="add-text">Create new course</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE CLASSROOM PAGE -->
+        <div class="page" id="page-classroom">
+          <div class="classroom-layout">
+            <div class="classroom-main">
+              <div class="video-stage">
+                <div class="video-presenter">
+                  <div class="presenter-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    <div>Dr. Meena Pillai</div>
+                    <div style="font-size:12px;opacity:0.6;margin-top:4px">ML401 — Neural Networks</div>
+                  </div>
+                  <div class="live-indicator">
+                    <span class="live-dot"></span> LIVE
+                  </div>
+                  <div class="video-controls">
+                    <button class="vc-btn" title="Mic">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                    <button class="vc-btn" title="Camera">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    </button>
+                    <button class="vc-btn" title="Screen share">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </button>
+                    <button class="vc-btn" title="Whiteboard">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button class="vc-btn end-btn" title="End call">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07C9.44 17.29 7.76 15.57 6.06 13"/><path d="M22 16.92v3"/><path d="M2 2l20 20"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="participant-strip">
+                  <div class="participant-thumb" style="background:#E8F4FD">AS</div>
+                  <div class="participant-thumb" style="background:#EAF7F0">RK</div>
+                  <div class="participant-thumb" style="background:#F3EEFF">NK</div>
+                  <div class="participant-thumb" style="background:#FEF3E8">SV</div>
+                  <div class="participant-thumb more">+68</div>
+                </div>
+              </div>
+              <div class="classroom-stats-row">
+                <div class="cs-stat"><span class="cs-num">72</span><span class="cs-label">Attendees</span></div>
+                <div class="cs-stat"><span class="cs-num">48m</span><span class="cs-label">Duration</span></div>
+                <div class="cs-stat"><span class="cs-num">94%</span><span class="cs-label">Attention</span></div>
+                <div class="cs-stat"><span class="cs-num">12</span><span class="cs-label">Questions</span></div>
+              </div>
+            </div>
+            <div class="classroom-sidebar">
+              <div class="cs-tabs">
+                <button class="cs-tab active">Chat</button>
+                <button class="cs-tab">Q&A</button>
+                <button class="cs-tab">People</button>
+              </div>
+              <div class="cs-messages">
+                <div class="cs-msg"><strong>Arjun:</strong> Can you explain backpropagation again?</div>
+                <div class="cs-msg"><strong>Riya:</strong> 👍 great explanation!</div>
+                <div class="cs-msg"><strong>Neha:</strong> what is the learning rate used here?</div>
+                <div class="cs-msg"><strong>Sai:</strong> 0.001 typically for Adam optimizer</div>
+                <div class="cs-msg"><strong>Arjun:</strong> thanks Sai!</div>
+              </div>
+              <input type="text" class="cs-input" placeholder="Send a message...">
+            </div>
+          </div>
+        </div>
+
+        <!-- CODING ENGINE PAGE -->
+        <div class="page" id="page-coding">
+          <div class="coding-layout">
+            <div class="problem-panel">
+              <div class="problem-header">
+                <div class="problem-title">Binary Search Tree — Level Order Traversal</div>
+                <div class="problem-tags-row">
+                  <span class="diff-badge medium">Medium</span>
+                  <span class="tag">Trees</span>
+                  <span class="tag">BFS</span>
+                </div>
+              </div>
+              <div class="problem-desc">
+                <p>Given the root of a binary tree, return the level order traversal of its nodes' values (i.e., from left to right, level by level).</p>
+                <div class="problem-example">
+                  <div class="ex-label">Example 1:</div>
+                  <div class="ex-input">Input: root = [3,9,20,null,null,15,7]</div>
+                  <div class="ex-output">Output: [[3],[9,20],[15,7]]</div>
+                </div>
+              </div>
+              <div class="leaderboard-mini">
+                <div class="lb-title">Top Solvers</div>
+                <div class="lb-row"><span class="lb-rank">1</span><span class="lb-name">Arjun Singh</span><span class="lb-time">12ms</span></div>
+                <div class="lb-row"><span class="lb-rank">2</span><span class="lb-name">Sai Venkat</span><span class="lb-time">14ms</span></div>
+                <div class="lb-row"><span class="lb-rank">3</span><span class="lb-name">Riya Kapoor</span><span class="lb-time">18ms</span></div>
+              </div>
+            </div>
+            <div class="editor-panel">
+              <div class="editor-toolbar">
+                <select class="lang-select">
+                  <option>Python</option>
+                  <option>Java</option>
+                  <option>C++</option>
+                  <option>JavaScript</option>
+                </select>
+                <div class="editor-actions">
+                  <button class="run-btn">▶ Run</button>
+                  <button class="submit-btn">Submit</button>
+                </div>
+              </div>
+              <div class="code-editor">
+                <div class="code-line"><span class="ln">1</span><span class="kw">from</span> collections <span class="kw">import</span> deque</div>
+                <div class="code-line"><span class="ln">2</span></div>
+                <div class="code-line"><span class="ln">3</span><span class="kw">def</span> <span class="fn">levelOrder</span>(root):</div>
+                <div class="code-line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if not</span> root:</div>
+                <div class="code-line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> []</div>
+                <div class="code-line"><span class="ln">6</span>&nbsp;&nbsp;&nbsp;&nbsp;result, queue = [], deque([root])</div>
+                <div class="code-line"><span class="ln">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">while</span> queue:</div>
+                <div class="code-line"><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;level = []</div>
+                <div class="code-line"><span class="ln">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(queue)):</div>
+                <div class="code-line"><span class="ln">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;node = queue.<span class="fn">popleft</span>()</div>
+                <div class="code-line"><span class="ln">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;level.<span class="fn">append</span>(node.val)</div>
+                <div class="code-line"><span class="ln">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> node.left: queue.<span class="fn">append</span>(node.left)</div>
+                <div class="code-line"><span class="ln">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> node.right: queue.<span class="fn">append</span>(node.right)</div>
+                <div class="code-line"><span class="ln">14</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result.<span class="fn">append</span>(level)</div>
+                <div class="code-line"><span class="ln">15</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> result</div>
+              </div>
+              <div class="output-panel">
+                <div class="output-label">Output</div>
+                <div class="output-text success">✓ All test cases passed — Runtime: 12ms · Memory: 14.2MB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASSESSMENTS PAGE -->
+        <div class="page" id="page-assessments">
+          <div class="dashboard-grid">
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Active Assessments</div>
+                <button class="primary-btn small">+ New Assessment</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Title</th><th>Course</th><th>Type</th><th>Due Date</th><th>Submissions</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Midterm Exam</strong></td><td>CS301</td><td>MCQ + Code</td><td>Apr 20</td>
+                    <td><div class="sub-bar"><div style="width:68%"></div></div> 102/148</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Assignment 3</strong></td><td>ML401</td><td>Submission</td><td>Apr 22</td>
+                    <td><div class="sub-bar"><div style="width:45%"></div></div> 42/94</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Quiz — Chapter 5</strong></td><td>MA201</td><td>MCQ</td><td>Apr 18</td>
+                    <td><div class="sub-bar"><div style="width:100%;background:#22C55E"></div></div> 312/312</td>
+                    <td><span class="status-badge done">Graded</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Lab Report 2</strong></td><td>PH101</td><td>Submission</td><td>Apr 25</td>
+                    <td><div class="sub-bar"><div style="width:20%"></div></div> 82/410</td>
+                    <td><span class="status-badge active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Final Project</strong></td><td>CS401</td><td>Code + Report</td><td>May 5</td>
+                    <td><div class="sub-bar"><div style="width:5%"></div></div> 9/178</td>
+                    <td><span class="status-badge upcoming">Upcoming</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Grade Distribution</div>
+                <div class="card-meta">CS301 Midterm</div>
+              </div>
+              <div class="chart-area" style="height:200px">
+                <canvas id="gradeChart" height="200"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">AI Auto-Grading</div>
+                <div class="card-meta">Powered by Claude</div>
+              </div>
+              <div class="ai-grade-stats">
+                <div class="ai-stat"><div class="ai-num">847</div><div class="ai-label">Auto-graded today</div></div>
+                <div class="ai-stat"><div class="ai-num">98.4%</div><div class="ai-label">Accuracy</div></div>
+                <div class="ai-stat"><div class="ai-num">4.2s</div><div class="ai-label">Avg grading time</div></div>
+              </div>
+              <div class="ai-banner">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                Saved 94 faculty-hours this week
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CERTIFICATIONS PAGE -->
+        <div class="page" id="page-certifications">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#F3EEFF;color:#6B35C8">🏆</div>
+              <div class="stat-body"><div class="stat-value">1,840</div><div class="stat-label">Issued</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#EAF7F0;color:#1A8A4A">✓</div>
+              <div class="stat-body"><div class="stat-value">99.1%</div><div class="stat-label">Verified</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#E8F4FD;color:#1A6FAB">🔗</div>
+              <div class="stat-body"><div class="stat-value">430</div><div class="stat-label">Blockchain Anchored</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:#FEF3E8;color:#C26A10">📤</div>
+              <div class="stat-body"><div class="stat-value">3,200</div><div class="stat-label">LinkedIn Shares</div></div>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card card-wide">
+              <div class="card-header">
+                <div class="card-title">Recent Certificates</div>
+                <button class="primary-btn small">Issue Certificate</button>
+              </div>
+              <div class="cert-grid">
+                <div class="cert-card">
+                  <div class="cert-top" style="background:linear-gradient(135deg,#1A6FAB,#5BB8F5)">
+                    <div class="cert-logo">EduOS</div>
+                    <div class="cert-stamp">✓ VERIFIED</div>
+                  </div>
+                  <div class="cert-body">
+                    <div class="cert-name">Arjun Singh</div>
+                    <div class="cert-course">Advanced Algorithms</div>
+                    <div class="cert-date">Issued: Apr 15, 2025</div>
+                    <div class="cert-qr">QR: EDU-2025-4821</div>
+                  </div>
+                </div>
+                <div class="cert-card">
+                  <div class="cert-top" style="background:linear-gradient(135deg,#1A8A4A,#4ECDA4)">
+                    <div class="cert-logo">EduOS</div>
+                    <div class="cert-stamp">✓ VERIFIED</div>
+                  </div>
+                  <div class="cert-body">
+                    <div class="cert-name">Sai Venkat</div>
+                    <div class="cert-course">Machine Learning Fundamentals</div>
+                    <div class="cert-date">Issued: Apr 14, 2025</div>
+                    <div class="cert-qr">QR: EDU-2025-4820</div>
+                  </div>
+                </div>
+                <div class="cert-card">
+                  <div class="cert-top" style="background:linear-gradient(135deg,#6B35C8,#B07FE8)">
+                    <div class="cert-logo">EduOS</div>
+                    <div class="cert-stamp">✓ VERIFIED</div>
+                  </div>
+                  <div class="cert-body">
+                    <div class="cert-name">Riya Kapoor</div>
+                    <div class="cert-course">Python Programming</div>
+                    <div class="cert-date">Issued: Apr 13, 2025</div>
+                    <div class="cert-qr">QR: EDU-2025-4818</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI INTELLIGENCE PAGE -->
+        <div class="page" id="page-intelligence">
+          <div class="ai-layout">
+            <div class="ai-left">
+              <div class="card" style="margin-bottom:16px">
+                <div class="card-header">
+                  <div class="card-title">AI Tutor</div>
+                  <span class="powered-by">Powered by Claude</span>
+                </div>
+                <div class="ai-chat" id="aiChat">
+                  <div class="ai-msg assistant">
+                    <div class="ai-msg-text">Hello! I'm your EduOS AI Tutor powered by Claude. I can help explain concepts, review code, generate quiz questions, and suggest personalised learning paths. What would you like to work on today?</div>
+                  </div>
+                </div>
+                <div class="ai-input-row">
+                  <input type="text" class="ai-input" id="aiInput" placeholder="Ask me anything about your courses...">
+                  <button class="ai-send-btn" onclick="sendAI()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="ai-right">
+              <div class="card" style="margin-bottom:16px">
+                <div class="card-header">
+                  <div class="card-title">Learning Path</div>
+                  <div class="card-meta">AI recommended</div>
+                </div>
+                <div class="learning-path">
+                  <div class="lp-step done">
+                    <div class="lp-dot done-dot"></div>
+                    <div class="lp-content"><div class="lp-title">Python Basics</div><div class="lp-sub">Completed</div></div>
+                  </div>
+                  <div class="lp-step done">
+                    <div class="lp-dot done-dot"></div>
+                    <div class="lp-content"><div class="lp-title">Data Structures</div><div class="lp-sub">Completed</div></div>
+                  </div>
+                  <div class="lp-step current">
+                    <div class="lp-dot current-dot"></div>
+                    <div class="lp-content"><div class="lp-title">Algorithms</div><div class="lp-sub">In progress — 72%</div></div>
+                  </div>
+                  <div class="lp-step">
+                    <div class="lp-dot"></div>
+                    <div class="lp-content"><div class="lp-title">Machine Learning</div><div class="lp-sub">Recommended next</div></div>
+                  </div>
+                  <div class="lp-step">
+                    <div class="lp-dot"></div>
+                    <div class="lp-content"><div class="lp-title">Deep Learning</div><div class="lp-sub">Locked</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">Skill Profile</div>
+                  <div class="card-meta">Arjun Singh</div>
+                </div>
+                <div class="skill-bars">
+                  <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%;background:#1A6FAB"></div></div><span class="skill-pct">90%</span></div>
+                  <div class="skill-row"><span class="skill-name">Algorithms</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:74%;background:#6B35C8"></div></div><span class="skill-pct">74%</span></div>
+                  <div class="skill-row"><span class="skill-name">ML</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:52%;background:#1A8A4A"></div></div><span class="skill-pct">52%</span></div>
+                  <div class="skill-row"><span class="skill-name">Mathematics</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:68%;background:#C26A10"></div></div><span class="skill-pct">68%</span></div>
+                  <div class="skill-row"><span class="skill-name">Systems</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:41%;background:#C0392B"></div></div><span class="skill-pct">41%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
